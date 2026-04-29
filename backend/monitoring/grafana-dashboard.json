@@ -1,0 +1,22 @@
+{
+  "title": "DFAS OSINT Platform",
+  "timezone": "browser",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Running Scans",
+      "targets": [
+        { "expr": "flask_app_scan_running_total" }
+      ],
+      "gridPos": { "h": 8, "w": 6, "x": 0, "y": 0 }
+    },
+    {
+      "type": "timeseries",
+      "title": "API Request Density",
+      "targets": [
+        { "expr": "rate(flask_http_request_duration_seconds_count[1m])" }
+      ],
+      "gridPos": { "h": 8, "w": 18, "x": 6, "y": 0 }
+    }
+  ]
+}
